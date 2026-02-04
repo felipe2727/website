@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Power Platform Consulting Website
 
-## Getting Started
+Modern, glassmorphism-styled website for a Power Platform consulting firm built with Next.js 14, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## 🚀 Quick Start
 
 ```bash
+cd website
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000) to see the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+website/
+├── src/
+│   ├── app/              # Next.js App Router pages
+│   │   ├── page.tsx      # Homepage
+│   │   ├── services/     # Services page
+│   │   ├── team/         # Team page
+│   │   └── contact/      # Contact page with form
+│   ├── components/
+│   │   ├── layout/       # Header, Footer
+│   │   ├── sections/     # Reusable sections (Hero, Stats, etc.)
+│   │   └── icons/        # Microsoft product icons
+│   └── lib/
+│       ├── data.ts       # Site content (EDIT THIS!)
+│       └── utils.ts      # Utility functions
+└── public/               # Static assets
+```
 
-## Learn More
+## ✏️ Customize Content
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Edit Site Data
+Open `src/lib/data.ts` and modify:
+- Company name & description
+- Services offered
+- Team members
+- Client logos
+- Statistics
+- Contact information
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Update Styles
+- Colors defined in `src/app/globals.css` (CSS variables)
+- Tailwind config for additional customization
+- Glassmorphism effects in CSS classes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Add Assets
+Place in `public/` folder:
+- Company logo: `/logo.svg`
+- Team photos: `/team/[name].jpg`
+- Client logos: `/clients/[company].svg`
+- Favicon & icons
 
-## Deploy on Vercel
+## 🎨 Design System
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Colors
+- **Primary**: `hsl(220, 90%, 56%)` - Blue
+- **Secondary**: `hsl(280, 70%, 50%)` - Purple
+- **Background**: `hsl(0, 0%, 98%)` - Off-white
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Typography
+- **Body**: Plus Jakarta Sans
+- **Display**: Cabinet Grotesk (fallback: Plus Jakarta Sans)
+
+### Microsoft Product Colors
+- Power Apps: `#742774`
+- Power Automate: `#0066FF`
+- Power BI: `#F2C811`
+- SharePoint: `#038387`
+- Dataverse: `#00A551`
+- Copilot: `#6264A7`
+
+## 📄 Pages
+
+1. **Homepage** (`/`)
+   - Hero with floating icons
+   - Animated statistics
+   - Services preview
+   - Client testimonials
+   - CTA section
+
+2. **Services** (`/services`)
+   - Detailed service descriptions
+   - Use cases & outcomes
+   - Ecosystem benefits
+
+3. **Team** (`/team`)
+   - Team member profiles
+   - Skills & certifications
+   - LinkedIn links
+
+4. **Contact** (`/contact`)
+   - Multi-field form with validation
+   - Service selection
+   - Budget & timeline options
+   - GDPR consent
+
+## 🔧 Features
+
+✅ Fully responsive mobile design
+✅ Glassmorphism UI with animations
+✅ Framer Motion scroll reveals
+✅ SEO optimized with metadata
+✅ Accessible (WCAG AA)
+✅ TypeScript throughout
+✅ Fast performance
+✅ Microsoft Product icons
+
+## 📝 TODO Before Launch
+
+- [ ] Add real company logo
+- [ ] Add team photos
+- [ ] Add client logos
+- [ ] Update site config
+- [ ] Configure contact form backend
+- [ ] Add Google Analytics
+- [ ] Create favicon set
+- [ ] Add OG image
+- [ ] Review Privacy Policy & Terms
+
+## 🌐 Deployment (Vercel)
+
+```bash
+npm install -g vercel
+cd website
+vercel
+```
+
+Or push to GitHub and import to Vercel for auto-deployment.
+
+---
+
+**Built with** ❤️ **using Microsoft Power Platform expertise**
