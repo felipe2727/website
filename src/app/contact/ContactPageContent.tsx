@@ -69,7 +69,7 @@ export function ContactPageContent() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!validateForm()) return;
@@ -97,28 +97,28 @@ export function ContactPageContent() {
 
   if (isSubmitted) {
     return (
-      <div className="pt-24 min-h-screen gradient-bg flex items-center justify-center">
+      <div className="pt-24 min-h-screen accent-gradient flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="glass-card p-12 max-w-lg mx-4 text-center"
+          className="card-shadow p-12 max-w-lg mx-4 text-center bg-white"
         >
-          <CheckCircleIcon className="h-16 w-16 text-green-500 mx-auto mb-6" />
-          <h2 className="text-2xl font-bold mb-4">Thank You!</h2>
-          <p className="text-[hsl(220,10%,45%)] mb-6">
+          <CheckCircleIcon className="h-16 w-16 text-[hsl(340,82%,75%)] mx-auto mb-6" />
+          <h2 className="text-3xl font-normal mb-4" style={{ fontFamily: "DM Serif Display, Georgia, serif" }}>Thank You!</h2>
+          <p className="text-[hsl(340,10%,45%)] mb-6 leading-relaxed">
             We&apos;ve received your message and will get back to you within 24
             hours.
           </p>
-          <p className="text-sm text-[hsl(220,10%,45%)]">
+          <p className="text-sm text-[hsl(340,10%,45%)]">
             In the meantime, feel free to explore our{" "}
-            <a href="/services" className="text-[hsl(220,90%,56%)] underline">
+            <a href="/services" className="text-[hsl(340,82%,65%)] underline hover:text-[hsl(340,82%,75%)] transition-colors">
               services
             </a>{" "}
             or connect with us on{" "}
             <a
               href={siteConfig.social.linkedin}
-              className="text-[hsl(220,90%,56%)] underline"
+              className="text-[hsl(340,82%,65%)] underline hover:text-[hsl(340,82%,75%)] transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -134,31 +134,31 @@ export function ContactPageContent() {
   return (
     <div className="pt-24">
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 gradient-bg relative overflow-hidden">
+      <section className="py-20 lg:py-32 accent-gradient relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="blob blob-1" />
-          <div className="blob blob-2" />
+          <div className="geometric-shape shape-circle" />
+          <div className="geometric-shape shape-line" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-              Let&apos;s <span className="gradient-text">Talk</span>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-normal mb-6 leading-tight" style={{ fontFamily: "DM Serif Display, Georgia, serif" }}>
+              Let&apos;s Start a{" "}
+              <span className="italic">Conversation</span>
             </h1>
-            <p className="text-lg sm:text-xl text-[hsl(220,10%,45%)] max-w-3xl mx-auto">
-              Ready to transform your business with Power Platform? Tell us
-              about your project and we&apos;ll get back to you within 24 hours.
+            <p className="text-lg sm:text-xl text-[hsl(340,10%,45%)] max-w-2xl font-light">
+              Tell us what you're working on. We'll respond within 24 hours.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 lg:py-32">
+      <section className="py-20 lg:py-32 pattern-bg">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Contact Info */}
@@ -169,21 +169,21 @@ export function ContactPageContent() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
+                <h2 className="text-3xl font-normal mb-8" style={{ fontFamily: "DM Serif Display, Georgia, serif" }}>Get in Touch</h2>
 
                 <div className="space-y-6 mb-8">
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="flex items-center gap-4 text-[hsl(220,10%,45%)] hover:text-[hsl(220,90%,56%)] transition-colors"
+                    className="flex items-center gap-4 text-[hsl(340,10%,45%)] hover:text-[hsl(340,82%,65%)] transition-colors group"
                   >
-                    <div className="h-12 w-12 rounded-xl bg-[hsl(220,90%,56%)]/10 flex items-center justify-center">
-                      <EnvelopeIcon className="h-6 w-6 text-[hsl(220,90%,56%)]" />
+                    <div className="h-12 w-12 rounded-lg bg-[hsl(340,82%,95%)] flex items-center justify-center group-hover:bg-[hsl(340,82%,75%)] transition-colors">
+                      <EnvelopeIcon className="h-6 w-6 text-[hsl(340,82%,65%)] group-hover:text-white" />
                     </div>
                     <div>
-                      <div className="text-sm text-[hsl(220,10%,60%)]">
+                      <div className="text-xs text-[hsl(340,10%,60%)] uppercase tracking-wide font-medium">
                         Email
                       </div>
-                      <div className="font-medium text-[hsl(220,15%,20%)]">
+                      <div className="font-medium text-[hsl(340,25%,15%)]">
                         {siteConfig.email}
                       </div>
                     </div>
@@ -191,42 +191,42 @@ export function ContactPageContent() {
 
                   <a
                     href={`tel:${siteConfig.phone}`}
-                    className="flex items-center gap-4 text-[hsl(220,10%,45%)] hover:text-[hsl(220,90%,56%)] transition-colors"
+                    className="flex items-center gap-4 text-[hsl(340,10%,45%)] hover:text-[hsl(340,82%,65%)] transition-colors group"
                   >
-                    <div className="h-12 w-12 rounded-xl bg-[hsl(220,90%,56%)]/10 flex items-center justify-center">
-                      <PhoneIcon className="h-6 w-6 text-[hsl(220,90%,56%)]" />
+                    <div className="h-12 w-12 rounded-lg bg-[hsl(340,82%,95%)] flex items-center justify-center group-hover:bg-[hsl(340,82%,75%)] transition-colors">
+                      <PhoneIcon className="h-6 w-6 text-[hsl(340,82%,65%)] group-hover:text-white" />
                     </div>
                     <div>
-                      <div className="text-sm text-[hsl(220,10%,60%)]">
+                      <div className="text-xs text-[hsl(340,10%,60%)] uppercase tracking-wide font-medium">
                         Phone
                       </div>
-                      <div className="font-medium text-[hsl(220,15%,20%)]">
+                      <div className="font-medium text-[hsl(340,25%,15%)]">
                         {siteConfig.phone}
                       </div>
                     </div>
                   </a>
 
                   <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-xl bg-[hsl(220,90%,56%)]/10 flex items-center justify-center">
-                      <MapPinIcon className="h-6 w-6 text-[hsl(220,90%,56%)]" />
+                    <div className="h-12 w-12 rounded-lg bg-[hsl(340,82%,95%)] flex items-center justify-center">
+                      <MapPinIcon className="h-6 w-6 text-[hsl(340,82%,65%)]" />
                     </div>
                     <div>
-                      <div className="text-sm text-[hsl(220,10%,60%)]">
+                      <div className="text-xs text-[hsl(340,10%,60%)] uppercase tracking-wide font-medium">
                         Location
                       </div>
-                      <div className="font-medium text-[hsl(220,15%,20%)]">
+                      <div className="font-medium text-[hsl(340,25%,15%)]">
                         Remote-first, Global
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="glass-card p-6">
-                  <h3 className="font-semibold mb-3">Office Hours</h3>
-                  <p className="text-sm text-[hsl(220,10%,45%)]">
+                <div className="card-bordered p-6">
+                  <h3 className="font-semibold mb-3 text-[hsl(340,25%,15%)]">Office Hours</h3>
+                  <p className="text-sm text-[hsl(340,10%,45%)] leading-relaxed">
                     Monday - Friday: 9:00 AM - 6:00 PM (EST)
                   </p>
-                  <p className="text-sm text-[hsl(220,10%,45%)] mt-1">
+                  <p className="text-sm text-[hsl(340,10%,45%)] mt-2 leading-relaxed">
                     We typically respond within 24 hours
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export function ContactPageContent() {
               transition={{ duration: 0.5 }}
               className="lg:col-span-2"
             >
-              <form onSubmit={handleSubmit} className="glass-card p-8">
+              <form onSubmit={handleSubmit} className="card-shadow p-8 bg-white">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Name */}
                   <div>
@@ -258,11 +258,11 @@ export function ContactPageContent() {
                       onChange={(e) =>
                         setFormState({ ...formState, name: e.target.value })
                       }
-                      className={`w-full px-4 py-3 rounded-xl border ${
+                      className={`w-full px-4 py-3 rounded-lg border ${
                         errors.name
                           ? "border-red-500"
-                          : "border-gray-200 focus:border-[hsl(220,90%,56%)]"
-                      } focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors`}
+                          : "border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)]"
+                      } focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors`}
                       placeholder="John Doe"
                     />
                     {errors.name && (
@@ -288,8 +288,8 @@ export function ContactPageContent() {
                       className={`w-full px-4 py-3 rounded-xl border ${
                         errors.company
                           ? "border-red-500"
-                          : "border-gray-200 focus:border-[hsl(220,90%,56%)]"
-                      } focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors`}
+                          : "border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)]"
+                      } focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors`}
                       placeholder="Acme Inc."
                     />
                     {errors.company && (
@@ -317,8 +317,8 @@ export function ContactPageContent() {
                       className={`w-full px-4 py-3 rounded-xl border ${
                         errors.email
                           ? "border-red-500"
-                          : "border-gray-200 focus:border-[hsl(220,90%,56%)]"
-                      } focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors`}
+                          : "border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)]"
+                      } focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors`}
                       placeholder="john@acme.com"
                     />
                     {errors.email && (
@@ -342,7 +342,7 @@ export function ContactPageContent() {
                       onChange={(e) =>
                         setFormState({ ...formState, role: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[hsl(220,90%,56%)] focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)] focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors bg-white"
                     >
                       <option value="">Select your role</option>
                       <option value="c-level">C-Level Executive</option>
@@ -370,7 +370,7 @@ export function ContactPageContent() {
                           companySize: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[hsl(220,90%,56%)] focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)] focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors bg-white"
                     >
                       <option value="">Select company size</option>
                       {companySize.map((size) => (
@@ -395,7 +395,7 @@ export function ContactPageContent() {
                       onChange={(e) =>
                         setFormState({ ...formState, timeline: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[hsl(220,90%,56%)] focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)] focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors bg-white"
                     >
                       <option value="">Select timeline</option>
                       {timeline.map((t) => (
@@ -418,10 +418,10 @@ export function ContactPageContent() {
                         key={service.id}
                         type="button"
                         onClick={() => handleServiceToggle(service.id)}
-                        className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all ${
+                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border transition-all ${
                           formState.services.includes(service.id)
-                            ? "border-[hsl(220,90%,56%)] bg-[hsl(220,90%,56%)]/10"
-                            : "border-gray-200 hover:border-gray-300"
+                            ? "border-[hsl(340,82%,75%)] bg-[hsl(340,82%,95%)]"
+                            : "border-[hsl(340,82%,90%)] hover:border-[hsl(340,82%,75%)]"
                         }`}
                       >
                         <ProductIcon name={service.icon} size={24} />
@@ -451,7 +451,7 @@ export function ContactPageContent() {
                         description: e.target.value,
                       })
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[hsl(220,90%,56%)] focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)] focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors resize-none"
                     placeholder="Describe your project, goals, and any specific requirements..."
                     maxLength={500}
                   />
@@ -474,7 +474,7 @@ export function ContactPageContent() {
                     onChange={(e) =>
                       setFormState({ ...formState, budget: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[hsl(220,90%,56%)] focus:outline-none focus:ring-2 focus:ring-[hsl(220,90%,56%)]/20 transition-colors bg-white"
+                    className="w-full px-4 py-3 rounded-xl border border-[hsl(340,82%,90%)] focus:border-[hsl(340,82%,75%)] focus:outline-none focus:ring-2 focus:ring-[hsl(340,82%,75%)]/20 transition-colors bg-white"
                   >
                     <option value="">Select budget range</option>
                     {budget.map((b) => (
@@ -497,13 +497,13 @@ export function ContactPageContent() {
                           gdprConsent: e.target.checked,
                         })
                       }
-                      className="mt-1 h-4 w-4 rounded border-gray-300 text-[hsl(220,90%,56%)] focus:ring-[hsl(220,90%,56%)]"
+                      className="mt-1 h-4 w-4 rounded border-gray-300 text-[hsl(340,82%,75%)] focus:ring-[hsl(340,82%,75%)]"
                     />
-                    <span className="text-sm text-[hsl(220,10%,45%)]">
+                    <span className="text-sm text-[hsl(340,10%,45%)]">
                       I agree to the{" "}
                       <a
                         href="/privacy"
-                        className="text-[hsl(220,90%,56%)] underline"
+                        className="text-[hsl(340,82%,65%)] underline hover:text-[hsl(340,82%,75%)] transition-colors"
                       >
                         Privacy Policy
                       </a>{" "}

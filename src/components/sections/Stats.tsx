@@ -50,7 +50,7 @@ function AnimatedCounter({
 
 export function Stats() {
   return (
-    <section className="py-20 lg:py-32 relative overflow-hidden">
+    <section className="py-20 lg:py-32 relative overflow-hidden bg-[hsl(340,85%,96%)]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -59,28 +59,28 @@ export function Stats() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Proven Results
+          <h2 className="text-4xl sm:text-5xl font-normal mb-4" style={{ fontFamily: "DM Serif Display, Georgia, serif" }}>
+            By the Numbers
           </h2>
-          <p className="text-[hsl(220,10%,45%)] text-lg max-w-2xl mx-auto">
-            Numbers that speak to our commitment to delivering real business value
+          <p className="text-[hsl(340,10%,45%)] text-lg max-w-2xl mx-auto font-light">
+            Real impact, measurable results
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass-card p-6 text-center"
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="bg-white/60 backdrop-blur-sm border border-[hsl(340,82%,85%)] rounded-xl p-6 text-center hover:border-[hsl(340,82%,75%)] transition-colors"
             >
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text mb-2">
+              <div className="text-4xl sm:text-5xl lg:text-6xl font-light mb-2 text-[hsl(340,82%,60%)]" style={{ fontFamily: "DM Serif Display, Georgia, serif" }}>
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-sm text-[hsl(220,10%,45%)]">
+              <div className="text-xs sm:text-sm text-[hsl(340,10%,45%)] font-medium tracking-wide uppercase">
                 {stat.label}
               </div>
             </motion.div>

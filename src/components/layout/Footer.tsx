@@ -4,18 +4,18 @@ import { ProductIcon } from "@/components/icons/MicrosoftIcons";
 
 export function Footer() {
   return (
-    <footer className="bg-[hsl(220,15%,15%)] text-white">
+    <footer className="bg-[hsl(340,25%,15%)] text-white">
       <div className="max-w-7xl mx-auto px-6 py-16 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[hsl(220,90%,56%)] to-[hsl(280,70%,50%)] flex items-center justify-center">
+            <Link href="/" className="flex items-center gap-3 mb-4 group">
+              <div className="h-10 w-10 rounded-lg bg-[hsl(340,82%,75%)] flex items-center justify-center transition-transform group-hover:scale-105">
                 <span className="text-white font-bold text-lg">P</span>
               </div>
               <span className="font-bold text-xl">{siteConfig.name}</span>
             </Link>
-            <p className="text-gray-400 text-sm mb-6">
+            <p className="text-gray-400 text-sm mb-6 leading-relaxed">
               {siteConfig.description}
             </p>
             <div className="flex gap-4">
@@ -23,7 +23,7 @@ export function Footer() {
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors"
+                className="text-gray-400 hover:text-[hsl(340,82%,75%)] transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -34,7 +34,7 @@ export function Footer() {
                 href={siteConfig.social.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors"
+                className="text-gray-400 hover:text-[hsl(340,82%,75%)] transition-colors"
                 aria-label="Twitter"
               >
                 <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -46,15 +46,15 @@ export function Footer() {
 
           {/* Services Column */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Services</h3>
+            <h3 className="font-semibold text-lg mb-6 text-[hsl(340,82%,85%)]">Services</h3>
             <ul className="space-y-3">
               {services.map((service) => (
                 <li key={service.id}>
                   <Link
                     href={`/services#${service.id}`}
-                    className="text-gray-400 hover:text-white transition-colors flex items-center gap-2"
+                    className="text-gray-400 hover:text-[hsl(340,82%,75%)] transition-colors flex items-center gap-2 text-sm"
                   >
-                    <ProductIcon name={service.icon} size={20} />
+                    <ProductIcon name={service.icon} size={18} />
                     {service.name}
                   </Link>
                 </li>
@@ -64,13 +64,13 @@ export function Footer() {
 
           {/* Company Column */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Company</h3>
+            <h3 className="font-semibold text-lg mb-6 text-[hsl(340,82%,85%)]">Company</h3>
             <ul className="space-y-3">
               {navigation.main.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-400 hover:text-[hsl(340,82%,75%)] transition-colors text-sm"
                   >
                     {item.name}
                   </Link>
@@ -81,12 +81,12 @@ export function Footer() {
 
           {/* Contact Column */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Contact</h3>
+            <h3 className="font-semibold text-lg mb-6 text-[hsl(340,82%,85%)]">Contact</h3>
             <ul className="space-y-3">
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-gray-400 hover:text-[hsl(340,82%,75%)] transition-colors text-sm"
                 >
                   {siteConfig.email}
                 </a>
@@ -94,14 +94,14 @@ export function Footer() {
               <li>
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-gray-400 hover:text-[hsl(340,82%,75%)] transition-colors text-sm"
                 >
                   {siteConfig.phone}
                 </a>
               </li>
             </ul>
-            <div className="mt-6">
-              <Link href="/contact" className="btn-primary">
+            <div className="mt-8">
+              <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-[hsl(340,82%,75%)] text-white font-semibold rounded-lg hover:bg-[hsl(340,82%,65%)] transition-colors text-sm">
                 Get in Touch
               </Link>
             </div>

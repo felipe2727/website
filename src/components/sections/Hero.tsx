@@ -38,12 +38,13 @@ const floatingIcons = [
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden gradient-bg pt-24">
-      {/* Animated Blobs */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden accent-gradient pt-24">
+      {/* Geometric Shapes */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="blob blob-1" />
-        <div className="blob blob-2" />
-        <div className="blob blob-3" />
+        <div className="geometric-shape shape-circle" />
+        <div className="geometric-shape shape-square" />
+        <div className="geometric-shape shape-triangle" />
+        <div className="geometric-shape shape-line" />
       </div>
 
       {/* Floating Icons */}
@@ -87,30 +88,30 @@ export function Hero() {
           animate="visible"
         >
           {/* Badge */}
-          <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium">
-              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+          <motion.div variants={itemVariants} className="mb-8">
+            <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border-2 border-[hsl(340,82%,75%)] text-sm font-medium tracking-wide">
+              <span className="h-2 w-2 rounded-full bg-[hsl(340,82%,75%)]" />
               Microsoft Partner
             </span>
           </motion.div>
 
-          {/* Headline */}
+          {/* Headline - Only use gradient here */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight mb-6"
+            className="text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight mb-6 leading-[1.1]"
+            style={{ fontFamily: "DM Serif Display, Georgia, serif" }}
           >
-            Transform Your Business with{" "}
-            <span className="gradient-text">Power Platform</span>
+            Build Power Platform Solutions{" "}
+            <span className="gradient-text italic">Worth Using</span>
           </motion.h1>
 
           {/* Subheadline */}
           <motion.p
             variants={itemVariants}
-            className="text-lg sm:text-xl text-[hsl(220,10%,45%)] max-w-3xl mx-auto mb-10"
+            className="text-lg sm:text-xl text-[hsl(340,10%,45%)] max-w-2xl mx-auto mb-10 font-light"
           >
-            Expert consultants delivering custom apps, intelligent automation,
-            and data-driven insights. We turn your ideas into enterprise-grade
-            solutions.
+            We create apps, automations, and dashboards that your team will actually use.
+            No enterprise bloat, just solutions that work.
           </motion.p>
 
           {/* CTAs */}
@@ -130,16 +131,16 @@ export function Hero() {
           {/* Service Icons Preview */}
           <motion.div
             variants={itemVariants}
-            className="mt-16 flex flex-wrap justify-center gap-6"
+            className="mt-16 flex flex-wrap justify-center gap-4"
           >
-            {services.slice(0, 6).map((service, index) => (
+            {services.slice(0, 6).map((service, idx) => (
               <motion.div
                 key={service.id}
-                className="glass-card p-4 flex items-center gap-3"
-                whileHover={{ scale: 1.05 }}
+                className="card-bordered p-4 flex items-center gap-3"
+                whileHover={{ scale: 1.03, borderColor: "hsl(340, 82%, 75%)" }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 + index * 0.1 }}
+                transition={{ delay: 0.8 + idx * 0.1 }}
               >
                 <ProductIcon name={service.icon} size={32} />
                 <span className="font-medium text-sm hidden sm:block">

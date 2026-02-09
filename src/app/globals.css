@@ -2,49 +2,48 @@
 
 /* ========================================
    POWER PLATFORM CONSULTING - DESIGN SYSTEM
-   Glassmorphism + Modern Enterprise
+   Editorial Sophistication + Light Pink Brand
    ======================================== */
 
 :root {
-  /* Brand Colors */
-  --color-primary: 220 90% 56%;
-  --color-primary-dark: 220 90% 46%;
-  --color-secondary: 280 70% 50%;
-  --color-accent-green: 160 84% 39%;
-  --color-accent-blue: 210 100% 50%;
-  --color-accent-purple: 270 76% 53%;
-  
-  /* Neutrals */
-  --color-background: 0 0% 98%;
+  /* Brand Colors - Light Pink System */
+  --color-primary: 340 82% 75%;        /* Soft pink #F88DAF */
+  --color-primary-dark: 340 75% 65%;   /* Deeper pink */
+  --color-primary-light: 340 85% 88%;  /* Very light pink */
+  --color-accent-coral: 15 85% 70%;    /* Warm coral */
+  --color-accent-plum: 320 45% 55%;    /* Muted plum */
+  --color-accent-sage: 150 25% 60%;    /* Soft sage green */
+
+  /* Neutrals - Warm grays */
+  --color-background: 30 15% 97%;      /* Warm off-white */
   --color-surface: 0 0% 100%;
-  --color-text: 220 15% 20%;
-  --color-text-muted: 220 10% 45%;
-  --color-border: 220 15% 90%;
-  
-  /* Glassmorphism */
-  --glass-bg: hsla(0, 0%, 100%, 0.7);
-  --glass-border: hsla(0, 0%, 100%, 0.3);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --glass-blur: 16px;
-  
+  --color-text: 340 25% 15%;           /* Warm charcoal */
+  --color-text-muted: 340 10% 45%;
+  --color-border: 340 20% 88%;
+
+  /* Card Variations */
+  --card-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --card-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --card-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
+
   /* Spacing */
   --section-padding: clamp(3rem, 8vw, 6rem);
-  
+
   /* Animation */
-  --ease-out: cubic-bezier(0.0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --duration-slow: 500ms;
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
 }
 
 @theme inline {
   --color-background: hsl(var(--color-background));
   --color-foreground: hsl(var(--color-text));
   --color-primary: hsl(var(--color-primary));
-  --color-secondary: hsl(var(--color-secondary));
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-display: "Cabinet Grotesk", system-ui, sans-serif;
+  --color-secondary: hsl(var(--color-accent-plum));
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
 }
 
 /* ========================================
@@ -72,110 +71,165 @@ html {
 body {
   background: hsl(var(--color-background));
   color: hsl(var(--color-text));
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ========================================
-   GLASSMORPHISM UTILITIES
-   ======================================== */
-
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
+/* ========================================
+   CARD VARIATIONS - Not all glass!
+   ======================================== */
+
+/* Minimal bordered card */
+.card-bordered {
+  background: hsl(var(--color-surface));
+  border: 1.5px solid hsl(var(--color-border));
+  border-radius: 0.75rem;
+  transition: border-color var(--duration-normal) var(--ease-smooth),
+              transform var(--duration-normal) var(--ease-smooth);
+}
+
+.card-bordered:hover {
+  border-color: hsl(var(--color-primary));
+  transform: translateY(-2px);
+}
+
+/* Soft shadow card */
+.card-shadow {
+  background: hsl(var(--color-surface));
   border-radius: 1rem;
-  box-shadow: var(--glass-shadow);
-  transition: transform var(--duration-normal) var(--ease-out),
-              box-shadow var(--duration-normal) var(--ease-out);
+  box-shadow: var(--card-shadow-md);
+  transition: box-shadow var(--duration-normal) var(--ease-smooth),
+              transform var(--duration-normal) var(--ease-smooth);
 }
 
-.glass-card:hover {
+.card-shadow:hover {
+  box-shadow: var(--card-shadow-lg);
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Subtle glass effect - use sparingly! */
+.card-glass {
+  background: hsla(0, 0%, 100%, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsla(340, 82%, 75%, 0.2);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow-sm);
+}
+
+/* Filled accent card */
+.card-filled {
+  background: hsl(var(--color-primary-light));
+  border-radius: 1rem;
+  transition: background var(--duration-normal) var(--ease-smooth);
+}
+
+.card-filled:hover {
+  background: hsl(var(--color-primary));
 }
 
 /* ========================================
-   GRADIENT BACKGROUNDS
+   BACKGROUND TREATMENTS
    ======================================== */
 
-.gradient-bg {
-  background: 
-    radial-gradient(ellipse 80% 50% at 20% -20%, hsla(160, 84%, 39%, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 0%, hsla(210, 100%, 50%, 0.12), transparent),
-    radial-gradient(ellipse 50% 30% at 50% 100%, hsla(270, 76%, 53%, 0.1), transparent),
+/* Geometric pattern background */
+.pattern-bg {
+  background-color: hsl(var(--color-background));
+  background-image:
+    linear-gradient(90deg, hsla(340, 82%, 75%, 0.03) 1px, transparent 1px),
+    linear-gradient(hsla(340, 82%, 75%, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Subtle gradient - use once per page max */
+.accent-gradient {
+  background:
+    radial-gradient(circle at 20% 10%, hsla(340, 82%, 88%, 0.4), transparent 50%),
+    radial-gradient(circle at 80% 80%, hsla(320, 45%, 75%, 0.3), transparent 50%),
     hsl(var(--color-background));
 }
 
+/* Gradient text - use very sparingly! Only for hero */
 .gradient-text {
-  background: linear-gradient(135deg, hsl(var(--color-primary)), hsl(var(--color-secondary)));
+  background: linear-gradient(135deg, hsl(var(--color-primary-dark)), hsl(var(--color-accent-coral)));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* ========================================
-   ANIMATED GRADIENT BLOBS
+   GEOMETRIC DECORATIVE ELEMENTS
    ======================================== */
 
-.blob {
+/* Sharp geometric shapes instead of blobs */
+.geometric-shape {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.5;
-  animation: blob-float 20s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.08;
 }
 
-.blob-1 {
-  width: 400px;
-  height: 400px;
-  background: hsla(160, 84%, 39%, 0.3);
-  top: -100px;
-  left: -100px;
-  animation-delay: 0s;
-}
-
-.blob-2 {
-  width: 350px;
-  height: 350px;
-  background: hsla(210, 100%, 50%, 0.25);
-  top: 50%;
-  right: -50px;
-  animation-delay: -5s;
-}
-
-.blob-3 {
+.shape-square {
   width: 300px;
   height: 300px;
-  background: hsla(270, 76%, 53%, 0.2);
-  bottom: -50px;
-  left: 30%;
-  animation-delay: -10s;
+  background: linear-gradient(135deg, hsl(var(--color-primary)), transparent);
+  transform: rotate(15deg);
+  top: 10%;
+  right: -50px;
+  animation: float-diagonal 25s ease-in-out infinite;
 }
 
-@keyframes blob-float {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(20px, -30px) scale(1.05);
-  }
-  50% {
-    transform: translate(-20px, 20px) scale(0.95);
-  }
-  75% {
-    transform: translate(30px, 10px) scale(1.02);
-  }
+.shape-circle {
+  width: 400px;
+  height: 400px;
+  border: 3px solid hsl(var(--color-primary));
+  border-radius: 50%;
+  top: -100px;
+  left: -100px;
+  animation: rotate-slow 60s linear infinite;
+}
+
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-bottom: 260px solid hsla(320, 45%, 75%, 0.15);
+  bottom: 10%;
+  left: 5%;
+  animation: pulse-soft 15s ease-in-out infinite;
+}
+
+.shape-line {
+  width: 2px;
+  height: 400px;
+  background: linear-gradient(to bottom, hsl(var(--color-primary)), transparent);
+  bottom: 0;
+  right: 20%;
+}
+
+@keyframes float-diagonal {
+  0%, 100% { transform: translate(0, 0) rotate(15deg); }
+  50% { transform: translate(-30px, 30px) rotate(25deg); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.08; transform: scale(1); }
+  50% { opacity: 0.12; transform: scale(1.05); }
 }
 
 /* ========================================
@@ -198,18 +252,21 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.75rem;
-  background: linear-gradient(135deg, hsl(var(--color-primary)), hsl(220, 90%, 50%));
-  color: white;
+  padding: 1rem 2rem;
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-text));
   font-weight: 600;
-  border-radius: 0.75rem;
-  transition: all var(--duration-normal) var(--ease-out);
-  box-shadow: 0 4px 14px hsla(var(--color-primary), 0.4);
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  box-shadow: 0 2px 8px hsla(340, 82%, 75%, 0.25);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px hsla(var(--color-primary), 0.5);
+  background: hsl(var(--color-primary-dark));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px hsla(340, 82%, 75%, 0.35);
 }
 
 .btn-secondary {
@@ -217,21 +274,20 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.75rem;
-  background: var(--glass-bg);
-  backdrop-filter: blur(8px);
-  border: 1px solid hsl(var(--color-border));
+  padding: 1rem 2rem;
+  background: transparent;
+  border: 2px solid hsl(var(--color-text));
   color: hsl(var(--color-text));
   font-weight: 600;
-  border-radius: 0.75rem;
-  transition: all var(--duration-normal) var(--ease-out);
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  transition: all var(--duration-normal) var(--ease-smooth);
 }
 
 .btn-secondary:hover {
-  background: hsl(var(--color-surface));
-  border-color: hsl(var(--color-primary));
-  color: hsl(var(--color-primary));
-  transform: translateY(-2px);
+  background: hsl(var(--color-text));
+  color: hsl(var(--color-surface));
+  transform: translateY(-1px);
 }
 
 /* ========================================
